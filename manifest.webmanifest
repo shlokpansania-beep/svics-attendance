@@ -1,0 +1,14 @@
+{
+  "name": "Attendance System · SVICS",
+  "short_name": "Attendance",
+  "description": "Live class attendance for BCA Semester 6-B, S.V. Institute of Computer Studies",
+  "start_url": "./attendance.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
