@@ -10,6 +10,22 @@ A single web page where students type their **enrollment number** and see their 
 
 ---
 
+## For students: the link
+
+**https://shlokpansania-beep.github.io/svics-attendance/**
+
+Share this link in the class group. **Don't share the `attendance.html` file itself**: phones can't load live data from a file. If someone does share the file, it automatically jumps to this link.
+
+**Open it like an app (one-time, optional):**
+- **Android (Chrome):** open the link → ⋮ menu → **Add to Home screen**.
+- **iPhone (Safari):** open the link → Share button → **Add to Home Screen**.
+
+An "Attendance" icon with the college logo appears on the phone. Tapping it opens straight to the student's attendance, because the page remembers the last enrollment number used.
+
+**Updating the site:** the faculty only update the Google Sheet; students see changes within about 5 minutes. You only need to re-upload `attendance.html` to the GitHub repository (github.com/shlokpansania-beep/svics-attendance) if you change the page itself. Use **Add file → Upload files** on GitHub and it republishes in about a minute.
+
+---
+
 ## 1. Publish the Google Sheet
 
 1. Open the attendance workbook in Google Sheets.
