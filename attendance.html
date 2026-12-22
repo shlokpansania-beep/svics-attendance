@@ -277,6 +277,70 @@ main { padding-bottom: 40px; }
 .empty-period > div { flex: 1 1 240px; }
 .empty-period h2 { font-size: 19px; margin-bottom: 4px; }
 
+/* Day-wise register: one row per date, only that date's lectures */
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.days.collapsed .extra { display: none; }
+.dayrow {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center;
+  padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border-left: 4px solid var(--none-fill);
+}
+.dayrow.present { border-left-color: var(--safe-fill); } .dayrow.absent { border-left-color: var(--danger-fill); }
+.dayrow.partial { border-left-color: var(--warn-fill); } .dayrow.leave { border-left-color: var(--leave-fill); }
+.day-when { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--text-2); }
+.day-when b { font-size: 15px; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.day-when .tag { align-self: flex-start; margin-top: 2px; }
+.day-lects { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lect { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 7px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+.lect svg { width: 13px; height: 13px; flex: none; }
+.lect .lt { font-variant-numeric: tabular-nums; opacity: .8; }
+.lect b { font-weight: 600; }
+.lect.P { background: var(--safe-bg); color: var(--safe); } .lect.A { background: var(--danger-bg); color: var(--danger); } .lect.L { background: var(--leave-bg); color: var(--leave); }
+.day-sum { text-align: right; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.day-sum b { color: var(--text); font-variant-numeric: tabular-nums; }
+.day-st { display: block; font-size: 12px; color: var(--text-3); }
+.more-days { margin-top: 12px; }
+@media (max-width: 680px) {
+  .dayrow { grid-template-columns: 1fr auto; }
+  .day-when { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .day-lects { grid-column: 1 / -1; grid-row: 2; }
+  .day-sum { grid-column: 2; grid-row: 1; }
+}
+
+/* Leave record */
+.leave-subj { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.leave-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.leave-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--leave-bg); }
+.leave-lects { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+.leave-none { display: flex; align-items: center; gap: 8px; }
+.leave-none .icon { color: var(--safe); }
+
+/* Faculty leave register */
+body.faculty-mode .hero, body.faculty-mode #dashboard { display: none; }
+#faculty[hidden] { display: none; }
+#faculty { padding: 22px 0 10px; }
+.fac-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.fac-head h2 { font-size: clamp(22px, 3vw, 28px); }
+.fac-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.fac-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.fac-controls .periods { box-shadow: none; }
+.fac-search { flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 14.5px; }
+.fac-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fill) 18%, transparent); }
+.fac-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+table.reg { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.reg th, table.reg td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.reg th { background: var(--surface-2); font-weight: 600; color: var(--text-2); font-size: 12.5px; position: sticky; top: 0; }
+table.reg tr:last-child td { border-bottom: 0; }
+table.reg td.num { font-variant-numeric: tabular-nums; text-align: right; }
+table.reg td.wrap { white-space: normal; min-width: 180px; }
+.fac-section { margin-top: 22px; }
+.fac-section h3 { font-size: 17px; margin-bottom: 10px; }
+.pin-card { max-width: 420px; margin: 30px auto; }
+.pin-row { display: flex; gap: 8px; margin-top: 14px; }
+.pin-row input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 16px; letter-spacing: .1em; }
+.pin-msg { margin-top: 10px; font-size: 13.5px; color: var(--danger); min-height: 20px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
 /* A column that stacks two cards (sits beside the calendar on desktop) */
 .stack { grid-column: span 12; display: grid; gap: 16px; align-content: start; min-width: 0; }
 .stack > .card { grid-column: auto; }
@@ -629,13 +693,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: s
 
     <!-- ============================ DASHBOARD ============================ -->
     <section id="dashboard" aria-live="polite" aria-label="Attendance dashboard"></section>
+
+    <!-- ============================ FACULTY LEAVE REGISTER ============================ -->
+    <section id="faculty" hidden aria-label="Faculty leave register"></section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <span id="footLeft"></span>
-    <span id="footRight">Attendance is updated by faculty. Spot a mistake? Speak to your mentor.</span>
+    <span id="footRight">Attendance is updated by faculty. Spot a mistake? Speak to your mentor.
+      · <button type="button" class="linkish" id="facultyBtn">Faculty: leave register</button></span>
   </div>
 </footer>
 
@@ -664,6 +732,11 @@ const CONFIG = {
   // The website link students use. If someone opens a shared COPY of this file
   // (e.g. from WhatsApp), the page jumps straight to this live link instead.
   SITE_URL: "https://shlokpansania-beep.github.io/svics-attendance/",
+
+  // Faculty leave register PIN. Only its SHA-256 "fingerprint" is stored here, not the PIN itself.
+  // Default PIN: svics2026 — to change it, see README ("Change the faculty PIN").
+  // Note: this is a simple lock for a public page, not bank-grade security.
+  FACULTY_PIN_SHA256: "d8ae8a2563d814c272b19fbf1c70c535a72ec76250400c14d670f94568e9bfbd",
 
   // Optional: more CSV links to load as well (e.g. a register from another workbook).
   EXTRA_CSV_URLS: [],
@@ -913,12 +986,17 @@ function parseRegister(rows, sheetName) {
   const width = rows.reduce((w, r) => Math.max(w, r.length), 0);
   const metaCell = (k, c) => (meta[k] === undefined ? "" : cell(meta[k], c));
   const lectures = [];
-  let curDate = null; // a merged date cell applies to the columns to its right
+  // Every date is read from the sheet itself: a date gets exactly the lecture columns under it,
+  // so special timetables (3rd-week Saturday holiday, extra lectures on another day) need no rules here.
+  let curDate = null, curNote = ""; // a merged date cell applies to the columns to its right
   for (let c = firstData; c < width; c++) {
     const head = cell(h, c), dCell = metaCell("date", c), sCell = metaCell("subject", c), tCell = metaCell("time", c);
     if ((head && skipRe.test(head)) || (sCell && skipRe.test(sCell))) { curDate = null; continue; }
     let date = null, subject = "";
-    if (dCell) curDate = parseDate(dCell);
+    if (dCell) {
+      curDate = parseDate(dCell);
+      curNote = ((dCell.match(/\(([^)]*)\)/) || [])[1] || "").trim(); // text in brackets, e.g. "Tuesday" or "Tuesday timetable"
+    }
     else if (!sCell && !tCell) curDate = null; // an empty gap column ends the merged date
     if (curDate && (sCell || tCell || dCell)) { date = curDate; subject = sCell; }
     if (!date && head) {
@@ -931,7 +1009,8 @@ function parseRegister(rows, sheetName) {
       }
     }
     if (!date) continue;
-    lectures.push({ col: c, date, key: dateKey(date), subject: (subject || "General").trim(), time: tCell, faculty: metaCell("faculty", c) });
+    lectures.push({ col: c, date, key: dateKey(date), subject: (subject || "General").trim(), time: tCell, faculty: metaCell("faculty", c),
+      note: curDate === date ? curNote : "" }); // note only for the register layout
   }
 
   // 5) Read the students below the header.
@@ -1221,18 +1300,15 @@ function computeStats(data, student, range = null) {
     bestP = Math.max(bestP, runP); bestA = Math.max(bestA, runA);
   });
 
-  // Day of week
-  const dow = [1, 2, 3, 4, 5, 6, 0].map(d => ({ d, P: 0, A: 0, L: 0 }));
-  recs.forEach(r => { dow.find(x => x.d === r.l.date.getDay())[r.k]++; });
-  const weekdays = dow.filter(x => x.P + x.A + x.L > 0).map(x => ({ ...x, ...scoreCounts(x), pct: pctOf(x), missRate: x.P + x.A ? x.A / (x.P + x.A) : 0 }));
-  const worst = weekdays.filter(x => x.A > 0).sort((a, b) => b.missRate - a.missRate || b.A - a.A)[0] || null;
+  // Leave record: every lecture marked "L", kept separate from absences.
+  const leaves = recs.filter(r => r.k === "L");
 
   return {
     recs, counts, att, tot, pct, status: statusOf(pct),
     held: recs.length, collegeDays: days.length,
     subjects, weakest, months, days, trend,
     streaks: { current: runP, bestPresent: bestP, bestAbsent: bestA },
-    weekdays, worstDay: worst,
+    leaves, leaveDays: new Set(leaves.map(r => r.l.key)).size,
     prediction: predict(att, tot),
   };
 }
@@ -1619,30 +1695,52 @@ function renderDashboard(student, animate = true, opts = {}) {
     ${srTable("Attendance by month", ["Month", "Attended", "Attendance %"], st.months.map(m => [DATE_FMT.monthShort.format(m.date), m.att + "/" + m.tot, fmtPct(m.pct) + "%"]))}
   </article>`;
 
-  const wd = st.worstDay;
-  const weekRows = st.weekdays.map(x => {
-    const isWorst = wd && x.d === wd.d;
-    return `<div ${tipAttr(`<b>${DOW_LONG[x.d]}</b><div>Present ${x.P} · Absent ${x.A}${x.L ? " · Leave " + x.L : ""}</div>`)} tabindex="0">
-      <div class="row-top"><span class="row-name">${DOW_LONG[x.d]}</span>${isWorst ? `<span class="tag warn">${icon("alert", "")}Most missed</span>` : ""}
-        <span class="row-val"><b>${fmtPct(x.pct)}%</b><span class="faint">${x.att}/${x.tot}</span></span></div>
-      <div class="hbar" aria-hidden="true"><span class="hbar-fill ${isWorst ? "accent" : "neutral"}" style="width:${anim ? 0 : clamp(x.pct || 0, 0, 100)}%" data-w="${clamp(x.pct || 0, 0, 100)}"></span></div>
-    </div>`;
+  /* --- Day-wise register: each date with ONLY the lectures in that date's columns of the sheet --- */
+  const SHOW_DAYS = 7;
+  const dayList = st.days.slice().reverse(); // newest first
+  const dayStatusLabel = { present: "All present", absent: "All absent", partial: "Partly present", leave: "On leave" };
+  const markWord = { P: "Present", A: "Absent", L: "Leave" };
+  const dayRows = dayList.map((d, idx) => {
+    const realDay = DOW_LONG[d.date.getDay()];
+    const note = (d.recs[0].l.note || "").trim();
+    const showNote = note && note.toLowerCase() !== realDay.toLowerCase(); // e.g. "Tuesday timetable"
+    return `<li class="dayrow ${d.status}${idx >= SHOW_DAYS ? " extra" : ""}">
+      <div class="day-when">
+        <b>${esc(DATE_FMT.short.format(d.date))}</b><span>${realDay}</span>
+        ${showNote ? `<span class="tag accent" title="Written in the sheet">${esc(note)}</span>` : ""}
+      </div>
+      <ul class="day-lects" aria-label="${d.recs.length} lectures on ${esc(DATE_FMT.long.format(d.date))}">
+        ${d.recs.map(r => `<li class="lect ${r.k}"><span class="sr-only">${markWord[r.k]}: </span>${icon({ P: "check", A: "x", L: "leaf" }[r.k], "")}
+          ${r.l.time ? `<span class="lt">${esc(r.l.time)}</span>` : ""}<b>${esc(subjectName(r.l.subject))}</b></li>`).join("")}
+      </ul>
+      <div class="day-sum"><b>${d.P}/${d.recs.length}</b> present${d.L ? ` · ${d.L} leave` : ""}<span class="day-st">${dayStatusLabel[d.status]}</span></div>
+    </li>`;
   }).join("");
-  const weekCard = `
-  <article class="card reveal" ${n()} aria-labelledby="wdTitle">
-    <div class="card-head"><span class="card-icon">${icon("clock")}</span><h2 id="wdTitle">Day of the week</h2></div>
-    <div class="insight">${icon("sparkle")}<p>${wd ? `You miss the most classes on <b>${DOW_LONG[wd.d]}s</b>: ${wd.A} of ${wd.P + wd.A} missed.` : st.held ? "You haven't missed a class on any weekday. Great consistency!" : "No classes recorded yet."}</p></div>
-    <div class="rows">${weekRows}</div>
+  const dayCard = `
+  <article class="card reveal" ${n()} aria-labelledby="dayTitle">
+    <div class="card-head"><span class="card-icon">${icon("clock")}</span><h2 id="dayTitle">Day-wise register</h2>
+      <span class="sub">Each date shows only its own lectures from the sheet</span></div>
+    ${dayList.length ? `<ol class="days${dayList.length > SHOW_DAYS ? " collapsed" : ""}" id="dayList">${dayRows}</ol>
+      ${dayList.length > SHOW_DAYS ? `<button type="button" class="btn ghost small more-days no-print" data-action="moredays" aria-controls="dayList" aria-expanded="false">Show all ${dayList.length} days</button>` : ""}`
+      : `<p class="chart-empty">No classes recorded yet.</p>`}
   </article>`;
 
-  const recent = st.recs.slice(-10).reverse();
-  const recentCard = `
-  <article class="card reveal" ${n()} aria-labelledby="recTitle">
-    <div class="card-head"><span class="card-icon">${icon("clock")}</span><h2 id="recTitle">Recent classes</h2><span class="sub">Last ${recent.length}, newest first</span></div>
-    ${recent.length ? `<ol class="timeline${recent.length > 5 ? " two" : ""}">${recent.map(r => `
-      <li class="tl ${r.k}"><div class="tl-main"><div class="tl-sub">${esc(subjectName(r.l.subject))}</div>
-        <div class="tl-when">${esc(DATE_FMT.long.format(r.l.date))}${r.l.time ? " · " + esc(r.l.time) : ""}</div></div>${chipHTML(r.k)}</li>`).join("")}</ol>`
-      : `<p class="chart-empty">No classes recorded yet.</p>`}
+  /* --- Leave record: every "L" in the sheet, listed separately from absences --- */
+  const leaveByDay = new Map();
+  st.leaves.forEach(r => { if (!leaveByDay.has(r.l.key)) leaveByDay.set(r.l.key, []); leaveByDay.get(r.l.key).push(r); });
+  const leaveSubj = {};
+  st.leaves.forEach(r => (leaveSubj[r.l.subject] = (leaveSubj[r.l.subject] || 0) + 1));
+  const leaveCard = `
+  <article class="card reveal leave-card" ${n()} aria-labelledby="leaveTitle">
+    <div class="card-head"><span class="card-icon">${icon("leaf")}</span><h2 id="leaveTitle">Leave record</h2>
+      <span class="sub">${st.leaves.length ? `${st.leaves.length} lecture${st.leaves.length === 1 ? "" : "s"} · ${st.leaveDays} day${st.leaveDays === 1 ? "" : "s"}` : ""}</span></div>
+    ${st.leaves.length ? `
+      <div class="leave-subj">${Object.entries(leaveSubj).map(([s, c]) => `<span class="chip L">${icon("leaf", "")}${esc(subjectName(s))} × ${c}</span>`).join("")}</div>
+      <ol class="leave-list">${[...leaveByDay.values()].reverse().map(rs => `
+        <li><div class="day-when"><b>${esc(DATE_FMT.short.format(rs[0].l.date))}</b><span>${DOW_LONG[rs[0].l.date.getDay()]}</span></div>
+          <div class="leave-lects">${rs.map(r => `<span>${r.l.time ? `<span class="faint">${esc(r.l.time)}</span> ` : ""}<b>${esc(subjectName(r.l.subject))}</b>${r.l.faculty ? ` <span class="faint">· ${esc(r.l.faculty)}</span>` : ""}</span>`).join("")}</div></li>`).join("")}
+      </ol>` : `<p class="muted leave-none">${icon("check")} No leave taken${range ? " in " + esc(pLabel.toLowerCase()) : ""}.</p>`}
+    <p class="policy-note">Leave is marked <b>L</b> in the sheet and kept separate from absences. ${esc(policyText)}</p>
   </article>`;
 
   /* --- Print-only header --- */
@@ -1668,7 +1766,7 @@ function renderDashboard(student, animate = true, opts = {}) {
   els.dash.className = !anim ? "no-anim" : opts.reveal === false ? "no-reveal" : "";
   const body = range && !st.held
     ? `${emptyCard}${predictCard}`
-    : `${ring}${statsCard}${predictCard}${subjCard}${trendCard}${streakCard}${calCard}<div class="stack span-5">${monthCard}${weekCard}</div>${recentCard}`;
+    : `${ring}${statsCard}${predictCard}${subjCard}${dayCard}${trendCard}${streakCard}${calCard}<div class="stack span-5">${monthCard}${leaveCard}</div>`;
   els.dash.innerHTML = printHead + `<div class="grid">${header}${periodBar}${periodCard}${body}</div>`;
 
   // Charts need the real width, so draw them after the cards are in the page.
@@ -1938,6 +2036,174 @@ function setTheme(t, remember = true) {
 }
 
 /* =====================================================================
+   FACULTY LEAVE REGISTER — every "L" in the sheet, for the whole class
+   ===================================================================== */
+const FAC = { unlocked: false, period: "all", q: "" };
+
+// SHA-256 of a text, as hex (used to check the PIN without storing it in the page).
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// All leave entries (one per lecture marked L), optionally only within a period, sorted by date.
+function collectLeaves(data, range) {
+  const rows = [];
+  data.students.forEach(s => s.marks.forEach((k, i) => {
+    if (k !== "L") return;
+    const l = data.lectures[i];
+    if (range && (l.key < range.from || l.key > range.to)) return;
+    rows.push({ s, l, i });
+  }));
+  rows.sort((a, b) => (a.l.key < b.l.key ? -1 : a.l.key > b.l.key ? 1 : a.i - b.i || a.s.enroll.localeCompare(b.s.enroll)));
+  return rows;
+}
+
+// Open the faculty view (asks for the PIN first).
+function openFaculty() {
+  try { FAC.unlocked = sessionStorage.getItem(CONFIG.STORAGE_PREFIX + "fac") === "1"; } catch (e) { /* ignore */ }
+  document.body.classList.add("faculty-mode");
+  $("faculty").hidden = false;
+  hideTip();
+  if (location.hash !== "#faculty") history.replaceState(null, "", "#faculty");
+  renderFaculty();
+  window.scrollTo(0, 0);
+}
+// Leave the faculty view and go back to the student search.
+function closeFaculty() {
+  document.body.classList.remove("faculty-mode");
+  $("faculty").hidden = true;
+  $("faculty").innerHTML = "";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (state.current) { const s = findStudent(state.current); if (s) renderDashboard(s, false); }
+}
+
+// Draw the PIN form or the register itself.
+function renderFaculty() {
+  const box = $("faculty");
+  if (!FAC.unlocked) {
+    const noCrypto = !(window.crypto && crypto.subtle);
+    box.innerHTML = `<article class="card pin-card">
+      <div class="card-head"><span class="card-icon">${icon("leaf")}</span><h2>Faculty leave register</h2></div>
+      <p class="muted">Enter the faculty PIN to see every student's leave record.</p>
+      <form id="pinForm" class="pin-row" autocomplete="off">
+        <label for="pinInput" class="sr-only">Faculty PIN</label>
+        <input id="pinInput" type="password" inputmode="text" autocomplete="off" ${noCrypto ? "disabled" : ""}>
+        <button class="btn" type="submit" ${noCrypto ? "disabled" : ""}>Unlock</button>
+      </form>
+      <p class="pin-msg" id="pinMsg" role="alert">${noCrypto ? "Open the website link (https://…) to use the faculty register." : ""}</p>
+      <button type="button" class="btn ghost small" data-fac="back">${icon("swap")} Back to student search</button>
+    </article>`;
+    const f = $("pinForm"), inp = $("pinInput");
+    if (inp && !noCrypto) inp.focus();
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const ok = (await sha256Hex(inp.value.trim())) === CONFIG.FACULTY_PIN_SHA256;
+      if (!ok) { $("pinMsg").textContent = "Wrong PIN. Please try again."; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); inp.select(); return; }
+      FAC.unlocked = true;
+      try { sessionStorage.setItem(CONFIG.STORAGE_PREFIX + "fac", "1"); } catch (err) { /* ignore */ }
+      renderFaculty();
+    });
+    return;
+  }
+  box.innerHTML = `
+    <article class="card">
+      <div class="fac-head">
+        <span class="card-icon">${icon("leaf")}</span>
+        <div><h2>Leave register</h2><p class="muted">${esc(CONFIG.CLASS_NAME)} · every lecture marked <b>L</b> in the sheet</p></div>
+        <div class="actions no-print">
+          <button type="button" class="btn small" data-fac="csv">${icon("bars")} Download CSV</button>
+          <button type="button" class="btn ghost small" data-fac="print">${icon("printer")} Print</button>
+          <button type="button" class="btn ghost small" data-fac="lock">Lock</button>
+          <button type="button" class="btn ghost small" data-fac="back">${icon("swap")} Back</button>
+        </div>
+      </div>
+      <div class="fac-controls no-print">
+        <div class="periods" role="group" aria-label="Show leaves for">
+          ${PERIODS.map(([k, label]) => `<button type="button" class="period-btn" data-fac-period="${k}" aria-pressed="${k === FAC.period}">${label}</button>`).join("")}
+        </div>
+        <label for="facSearch" class="sr-only">Search by enrollment number or name</label>
+        <input id="facSearch" class="fac-search" type="search" placeholder="Search enrollment no. or name" value="${esc(FAC.q)}" autocomplete="off">
+      </div>
+      <div id="facBody" aria-live="polite"></div>
+    </article>`;
+  $("facSearch").addEventListener("input", e => { FAC.q = e.target.value; renderFacBody(); });
+  renderFacBody();
+}
+
+// The leave entries that match the chosen month and search text.
+function facultyRows() {
+  if (!state.data) return [];
+  const q = FAC.q.trim().toLowerCase(), qi = normId(FAC.q);
+  return collectLeaves(state.data, periodRange(FAC.period)).filter(r =>
+    !q || normId(r.s.enroll).includes(qi) || String(r.s.name).toLowerCase().includes(q));
+}
+
+// Draw the summary numbers and the two tables (per student, and every leave).
+function renderFacBody() {
+  const body = $("facBody");
+  if (!body) return;
+  if (!state.data) { body.innerHTML = `<p class="chart-empty">Loading attendance…</p>`; return; }
+  const rows = facultyRows(), range = periodRange(FAC.period);
+  const per = new Map();
+  rows.forEach(r => {
+    const k = r.s.enroll;
+    if (!per.has(k)) per.set(k, { s: r.s, n: 0, days: new Set(), subj: {} });
+    const p = per.get(k); p.n++; p.days.add(r.l.key); p.subj[r.l.subject] = (p.subj[r.l.subject] || 0) + 1;
+  });
+  const people = [...per.values()].sort((a, b) => b.n - a.n || a.s.enroll.localeCompare(b.s.enroll));
+  const studentDays = people.reduce((t, p) => t + p.days.size, 0);
+  const when = range ? `${periodLabel(FAC.period)} (${rangeText(range)})` : "All time";
+  if (!rows.length) {
+    body.innerHTML = `<p class="chart-empty">No leave recorded${FAC.q ? " for “" + esc(FAC.q) + "”" : ""} · ${esc(when)}.<br>
+      Write <b>L</b> in a student's cell for a lecture in the sheet. It shows up here within about 5 minutes.</p>`;
+    return;
+  }
+  body.innerHTML = `
+    <div class="fac-stats">
+      <div class="stat"><div class="stat-label">${icon("leaf")}Leave lectures</div><div class="stat-value">${rows.length}</div><div class="stat-foot">${esc(when)}</div></div>
+      <div class="stat"><div class="stat-label">${icon("calendar")}Leave days</div><div class="stat-value">${studentDays}</div><div class="stat-foot">student-days</div></div>
+      <div class="stat"><div class="stat-label">${icon("users")}Students</div><div class="stat-value">${people.length}</div><div class="stat-foot">took leave</div></div>
+    </div>
+    <section class="fac-section"><h3>By student</h3>
+      <div class="table-wrap"><table class="reg">
+        <thead><tr><th scope="col">Enrollment no.</th><th scope="col">Name</th><th scope="col">Leave lectures</th><th scope="col">Days</th><th scope="col">Subjects</th></tr></thead>
+        <tbody>${people.map(p => `<tr><td>${esc(p.s.enroll)}</td><td>${esc(titleCase(p.s.name))}</td><td class="num">${p.n}</td><td class="num">${p.days.size}</td>
+          <td class="wrap">${Object.entries(p.subj).map(([s, c]) => `${esc(subjectName(s))} × ${c}`).join(", ")}</td></tr>`).join("")}</tbody>
+      </table></div>
+    </section>
+    <section class="fac-section"><h3>Every leave (${rows.length})</h3>
+      <div class="table-wrap"><table class="reg">
+        <thead><tr><th scope="col">Date</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Subject</th><th scope="col">Faculty</th><th scope="col">Enrollment no.</th><th scope="col">Name</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${esc(DATE_FMT.short.format(r.l.date))} ${r.l.date.getFullYear()}</td><td>${DOW_LONG[r.l.date.getDay()]}</td>
+          <td>${esc(r.l.time || "")}</td><td>${esc(subjectName(r.l.subject))}</td><td>${esc(r.l.faculty || "")}</td><td>${esc(r.s.enroll)}</td><td>${esc(titleCase(r.s.name))}</td></tr>`).join("")}</tbody>
+      </table></div>
+    </section>`;
+}
+
+// One CSV cell: quoted when needed, and protected against spreadsheet formula injection.
+function csvCell(v) {
+  let s = String(v == null ? "" : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+// Download the leave entries shown on screen as a CSV file (opens in Excel / Google Sheets).
+function downloadLeaveCSV() {
+  const rows = facultyRows();
+  const lines = [["Date", "Day", "Time", "Subject", "Faculty", "Enrollment No", "Roll No", "Name"].join(",")];
+  rows.forEach(r => lines.push([
+    `${pad2(r.l.date.getDate())}-${pad2(r.l.date.getMonth() + 1)}-${r.l.date.getFullYear()}`, DOW_LONG[r.l.date.getDay()],
+    r.l.time || "", subjectName(r.l.subject), r.l.faculty || "", r.s.enroll, r.s.roll || "", titleCase(r.s.name),
+  ].map(csvCell).join(",")));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `leave-register-${FAC.period}-${dateKey(new Date())}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* =====================================================================
    LOAD / REFRESH CYCLE
    ===================================================================== */
 
@@ -1975,6 +2241,7 @@ async function loadData({ manual = false } = {}) {
 // Called after every successful load: update hero facts and re-draw the open student.
 function onDataReady() {
   renderHeroFacts();
+  if (document.body.classList.contains("faculty-mode") && FAC.unlocked) renderFacBody(); // keep the register live
   if (state.pendingQuery) {
     const q = state.pendingQuery; state.pendingQuery = null;
     runSearch(q, { animate: true });
@@ -2032,6 +2299,11 @@ function init() {
     const a = e.target.closest("[data-action]");
     if (!a) return;
     if (a.dataset.action === "print") window.print();
+    if (a.dataset.action === "moredays") { // show / hide older days in the day-wise register
+      const list = $("dayList"), open = list.classList.toggle("collapsed") === false;
+      a.setAttribute("aria-expanded", String(open));
+      a.textContent = open ? "Show fewer days" : `Show all ${list.children.length} days`;
+    }
     if (a.dataset.action === "switch") {
       store("last", null); state.current = null; state.stats = null;
       els.dash.innerHTML = ""; els.input.value = ""; hideTip();
@@ -2040,7 +2312,39 @@ function init() {
       els.input.focus();
     }
   });
-  $("brandLink").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); });
+  // Faculty leave register
+  $("facultyBtn").addEventListener("click", openFaculty);
+  $("faculty").addEventListener("click", e => {
+    const p = e.target.closest("[data-fac-period]");
+    if (p) {
+      FAC.period = p.dataset.facPeriod;
+      $("faculty").querySelectorAll("[data-fac-period]").forEach(b => b.setAttribute("aria-pressed", String(b === p)));
+      renderFacBody();
+      return;
+    }
+    const b = e.target.closest("[data-fac]");
+    if (!b) return;
+    if (b.dataset.fac === "back") closeFaculty();
+    if (b.dataset.fac === "csv") downloadLeaveCSV();
+    if (b.dataset.fac === "print") window.print();
+    if (b.dataset.fac === "lock") {
+      FAC.unlocked = false;
+      try { sessionStorage.removeItem(CONFIG.STORAGE_PREFIX + "fac"); } catch (err) { /* ignore */ }
+      renderFaculty();
+    }
+  });
+  if (location.hash === "#faculty") openFaculty();
+  window.addEventListener("hashchange", () => {
+    const on = document.body.classList.contains("faculty-mode");
+    if (location.hash === "#faculty" && !on) openFaculty();
+    else if (location.hash !== "#faculty" && on) closeFaculty();
+  });
+
+  $("brandLink").addEventListener("click", e => {
+    e.preventDefault();
+    if (document.body.classList.contains("faculty-mode")) closeFaculty();
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+  });
 
   // Theme
   els.theme.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
@@ -2094,7 +2398,7 @@ function init() {
 }
 
 // Exposed for testing in the browser console (read-only helpers).
-window.SAMS = { CONFIG, periodRange, parseCSV, parseDate, parseRegister, mergeRegisters, computeStats, predict, whatIf, neededOfNext, classAverage, discoverTabs, state };
+window.SAMS = { CONFIG, periodRange, collectLeaves, csvCell, parseCSV, parseDate, parseRegister, mergeRegisters, computeStats, predict, whatIf, neededOfNext, classAverage, discoverTabs, state };
 
 init();
 </script>

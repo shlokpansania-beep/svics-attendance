@@ -4,6 +4,9 @@ A single web page where students type their **enrollment number** and see their 
 
 - **One file:** `attendance.html` (both logos are embedded inside it). No server, no build step, no database.
 - **Monthly views:** buttons for *All time · This month · Previous month*. Every card switches to that month, and a summary card compares this month with the previous month. Predictions always use the whole term, because the 75% rule applies to the term.
+- **Day-wise register:** every date shows *only that date's own lectures* (time + subject + P/A/L), read straight from that date's columns in the sheet. No fixed weekly timetable is assumed, so holiday Saturdays, swapped days and extra lectures all show exactly as entered.
+- **Leave (`L`):** any cell marked `L` is a leave. Students see their own *Leave record* card (date, time, subject, faculty). Leaves are kept separate: they are not counted as absent and not counted in the %.
+- **Faculty leave register:** the *Faculty: leave register* link at the bottom of the page (or the link ending in `#faculty`) shows every leave for the whole class, by student and by date, with month filters, search, print and **Download CSV** (opens in Excel). It is PIN-protected; see section 3.
 - **Lookup is by enrollment number only.** If a number isn't in the sheet, nothing is shown.
 - **Data:** read straight from the faculty's Google Sheet. It refreshes on page load, every 5 minutes, and whenever the student returns to the tab.
 - **Works on:** phones and desktops, light and dark mode, and print / Save as PDF.
@@ -101,6 +104,15 @@ const CONFIG = {
 - **SUBJECT_NAMES:** subjects are shown as the short codes from the sheet. To show a full name for one, add it, e.g. `NS: "Network Security"`.
 - **SHEET_URL = ""** (empty) runs **demo mode** with made-up data. You can also add `?demo=1` to the address to preview the demo.
 - **TAB_NAME_FILTER:** optional. For example, `"2026|2027"` loads only tabs whose names contain those years.
+
+### Faculty PIN
+The default faculty PIN is **`svics2026`**. Only its SHA-256 fingerprint is stored in `CONFIG.FACULTY_PIN_SHA256`. To change it, run this in PowerShell (replace `NEWPIN`):
+
+```powershell
+$b=[Text.Encoding]::UTF8.GetBytes("NEWPIN"); -join ([Security.Cryptography.SHA256]::Create().ComputeHash($b) | % { $_.ToString("x2") })
+```
+
+Paste the 64-character result into `FACULTY_PIN_SHA256` and re-upload the page. The PIN is a simple lock that stops students casually opening the class list. It is not real security, because the published sheet itself is public (see section 5).
 
 Save the file and refresh the browser.
 
